@@ -28,7 +28,7 @@ function App() {
               <div className="card">
                 <img src="..." className="card-img-top" alt="..." />
                 <div className="card-body">
-                  <h5 className="card-title"></h5>
+                  <h5 className="card-title">Nome Attore:</h5>
                   <p className="card-text">Descrizione:</p>
                 </div>
               </div>
