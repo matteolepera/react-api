@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import axios from 'axios';
+import Card from "../src/components/Card"
 
 
 function App() {
@@ -25,7 +26,7 @@ function App() {
         <nav className="navbar" data-bs-theme="light">
           <div className="container-fluid">
             <a className="navbar-brand" href="#">
-              <img src="/src/assets/oscar-logo.png" alt="Logo" width="50" height="40" className="d-inline-block align-text-center" />
+              <img src="/src/assets/img/oscar-logo.png" alt="Logo" width="50" height="40" className="d-inline-block align-text-center" />
             </a>
           </div>
         </nav>
@@ -39,17 +40,8 @@ function App() {
             {/* Card */}
             {actress.map((actres) =>
               <div key={actres.id} className="col">
-                <div className="card h-100">
-                  <img src={actres.image} className="card-img-top" alt={actres.name} />
-                  <div className="card-body">
-                    <h5 className="card-title">{actres.name}</h5>
-                    <p className="card-text">{`${actres.birth_year}, ${actres.nationality}`}</p>
-                    <h6 className="card-title">Biografia:</h6>
-                    <p className="card-text">{actres.biography}</p>
-                    <h6 className="card-title">Riconoscimenti:</h6>
-                    <p className="card-text">{actres.awards}</p>
-                  </div>
-                </div>
+                <Card
+                  actres={actres} />
               </div>
             )}
 
