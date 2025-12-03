@@ -1,9 +1,18 @@
 import { useState } from 'react'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
+import axios from 'axios';
+
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  function fetchActress() {
+    axios.get("https://lanciweb.github.io/demo/api/actresses/")
+      .then((resp) => {
+        console.log(resp.data);
+      })
+  }
+  fetchActress();
 
   return (
     <>
