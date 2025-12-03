@@ -1,18 +1,23 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import axios from 'axios';
 
 
 function App() {
+  const [actress, setActress] = useState([]);
+
+  useEffect(() => {
+    fetchActress();
+
+  }, []);
 
   function fetchActress() {
     axios.get("https://lanciweb.github.io/demo/api/actresses/")
       .then((resp) => {
-        console.log(resp.data);
-      })
+        setActress(resp.data);
+      });
   }
-  fetchActress();
 
   return (
     <>
@@ -28,20 +33,21 @@ function App() {
 
       <main>
         <div className="container">
-          <h1>Attori:</h1>
+          <h1>Attrici:</h1>
 
           <div className="row row-cols-3 row-cols-md-3 g-4">
             {/* Card */}
-
-            <div className="col">
-              <div className="card">
-                <img src="..." className="card-img-top" alt="..." />
-                <div className="card-body">
-                  <h5 className="card-title">Nome Attore:</h5>
-                  <p className="card-text">Descrizione:</p>
+            {actress.map((actres) =>
+              <div key={actres.id} className="col">
+                <div className="card h-100">
+                  <img src={actres.image} className="card-img-top" alt="..." />
+                  <div className="card-body">
+                    <h5 className="card-title">{actres.name}</h5>
+                    <p className="card-text">{actres.biography}</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* End-Card */}
 
