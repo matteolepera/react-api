@@ -40,10 +40,14 @@ function App() {
             {actress.map((actres) =>
               <div key={actres.id} className="col">
                 <div className="card h-100">
-                  <img src={actres.image} className="card-img-top" alt="..." />
+                  <img src={actres.image} className="card-img-top" alt={actres.name} />
                   <div className="card-body">
                     <h5 className="card-title">{actres.name}</h5>
+                    <p className="card-text">{`${actres.birth_year}, ${actres.nationality}`}</p>
+                    <h6 className="card-title">Biografia:</h6>
                     <p className="card-text">{actres.biography}</p>
+                    <h6 className="card-title">Riconoscimenti:</h6>
+                    <p className="card-text">{actres.awards}</p>
                   </div>
                 </div>
               </div>
